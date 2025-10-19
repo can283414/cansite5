@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>M&Y Kalpli Sürpriz</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffe3ec 0%, #ffd6f5 100%);
+      font-family: 'Comic Sans MS', 'Arial', cursive;
+    }
+    .falling {
+      position: fixed;
+      top: -5vh;
+      z-index: 1;
+      font-size: 2.2em;
+      animation: fall 6s linear infinite;
+      user-select: none;
+      pointer-events: none;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-10vh) scale(1); opacity: 1; }
+      95% { opacity: 1; }
+      100% { transform: translateY(110vh) scale(1.1); opacity: 0; }
+    }
+    .heart-container {
+      position: absolute;
+      left: 50%; top: 50%;
+      transform: translate(-50%,-50%);
+      z-index: 10;
+      text-align: center;
+    }
+    .heart {
+      width: 260px; height: 230px;
+      margin: 0 auto;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .heart:active {
+      transform: scale(1.07);
+    }
+    .heart-shape {
+      position: absolute;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+    }
+    .heart-text {
+      position: absolute;
+      top: 46%; left: 50%;
+      transform: translate(-50%, -50%);
+      color: #fff;
+      font-size: 2.6em;
+      font-weight: bold;
+      letter-spacing: 0.08em;
+      text-shadow: 0 0 15px #d14576, 0 0 8px #fff;
+      pointer-events: none;
+      font-family: inherit;
+    }
+    .love-message {
+      display: none;
+      position: absolute;
+      left: 50%; top: 70%;
+      transform: translate(-50%, -50%);
+      z-index: 20;
+      animation: appear 0.7s cubic-bezier(.42,0,.58,1.01);
+    }
+    @keyframes appear {
+      0% { opacity: 0; transform: translate(-50%, 20%) scale(0.7);}
+      80% { opacity: 1;}
+      100% { opacity: 1; transform: translate(-50%, -50%) scale(1);}
+    }
+    .bunny-theme {
+      background: #ffe3ec;
+      border: 4px solid #fdc4eb;
+      border-radius: 30px;
+      padding: 30px 34px 32px 34px;
+      box-shadow: 0 8px 32px #e6b3d6b0, 0 1px 0 #fff inset;
+      color: #d14576;
+      font-size: 1.45em;
+      font-weight: bold;
+      min-width: 330px;
+      min-height: 140px;
+      position: relative;
+      text-align: center;
+    }
+    .bunny-ears {
+      position: absolute;
+      left: 50%;
+      top: -46px;
+      transform: translateX(-50%);
+      height: 48px; width: 70px;
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+    }
+    .ear {
+      width: 23px; height: 48px;
+      background: #fff;
+      border: 3px solid #fdc4eb;
+      border-radius: 46px 46px 23px 23px/50px 50px 18px 18px;
+      position: relative;
+      box-shadow: 0 4px 16px #f8bddd40;
+      overflow: hidden;
+    }
+    .ear-inner {
+      position: absolute;
+      left: 7px; top: 10px;
+      width: 9px; height: 28px;
+      background: #fdc4eb;
+      border-radius: 9px 9px 12px 12px/28px 28px 8px 8px;
+      opacity: 0.7;
+    }
+    /* Bunny face */
+    .bunny-face {
+      position: absolute;
+      left: 50%;
+      top: 5%;
+      transform: translateX(-50%);
+      width: 70px; height: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 1;
+    }
+    .bunny-eyes {
+      display: flex;
+      justify-content: space-between;
+      width: 36px;
+      margin: 0 auto;
+    }
+    .eye {
+      width: 7px;
+      height: 7px;
+      background: #d14576;
+      border-radius: 50%;
+      margin: 6px 5px 0 5px;
+    }
+    .bunny-nose {
+      width: 16px; height: 12px;
+      background: #fdc4eb;
+      border-radius: 9px 9px 14px 14px/10px 10px 20px 20px;
+      margin: 0 auto;
+      margin-top: -4px;
+      border: 1.5px solid #d14576;
+      position: relative;
+      z-index: 2;
+    }
+    .bunny-mouth {
+      width: 18px; height: 16px;
+      border-bottom: 1.8px solid #d14576;
+      border-radius: 0 0 18px 18px/0 0 14px 14px;
+      margin: 0 auto;
+      margin-top: -2px;
+      position: relative;
+      z-index: 2;
+    }
+    @media (max-width: 600px) {
+      .heart { width: 170px; height: 150px;}
+      .heart-text { font-size: 1.3em;}
+      .bunny-theme { min-width: 180px; font-size: 1em;}
+    }
+  </style>
+</head>
+<body>
+  <div class="heart-container">
+    <div class="heart" id="heartBtn">
+      <svg class="heart-shape" viewBox="0 0 260 230">
+        <path d="M130 220s-80-52-110-102c-27-46 11-86 54-86 28 0 51 18 56 43 5-25 28-43 56-43 43 0 81 40 54 86-30 50-110 102-110 102z"
+          fill="#d14576" stroke="#fff" stroke-width="5" />
+      </svg>
+      <span class="heart-text">M&amp;Y</span>
+    </div>
+    <div class="love-message" id="loveMsg">
+      <div class="bunny-theme">
+        <div class="bunny-ears">
+          <div class="ear"><div class="ear-inner"></div></div>
+          <div class="ear"><div class="ear-inner"></div></div>
+        </div>
+        <div class="bunny-face">
+          <div class="bunny-eyes">
+            <div class="eye"></div><div class="eye"></div>
+          </div>
+          <div class="bunny-nose"></div>
+          <div class="bunny-mouth"></div>
+        </div>
+        <div style="margin-top:30px;">
+          Seni çok seviyorum,<br>
+          sana çok aşığım,<br>
+          iyi ki varsın hayatımın aşkı<br>
+          bebişim, yavrum 🐰💖
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Animasyonlu objeler: çiçek, kedi, tavşan emojileri
+    const EMOJIS = ['🌸', '🌼', '🌷', '🐱', '🐰', '🐇', '🌻', '🐾', '🌺'];
+    function randomEmoji() {
+      return EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
+    }
+    function randomX() {
+      return Math.random() * 96 + 2; // %2-%98 arasında
+    }
+    function randomScale() {
+      return Math.random() * 0.65 + 0.7;
+    }
+    function newFallingEmoji() {
+      const span = document.createElement('span');
+      span.className = 'falling';
+      span.innerText = randomEmoji();
+      span.style.left = randomX() + 'vw';
+      span.style.fontSize = (Math.random() * 1.8 + 1.4) + 'em';
+      span.style.transform = `rotate(${Math.random()*360}deg) scale(${randomScale()})`;
+      span.style.animationDuration = (Math.random() * 3 + 4) + 's';
+      document.body.appendChild(span);
+
+      span.addEventListener('animationend', () => span.remove());
+    }
+    setInterval(newFallingEmoji, 380);
+
+    // Kalp tıklama ve mesaj açma
+    const heartBtn = document.getElementById('heartBtn');
+    const loveMsg = document.getElementById('loveMsg');
+    heartBtn.onclick = () => {
+      if (loveMsg.style.display !== 'block') {
+        loveMsg.style.display = 'block';
+      } else {
+        loveMsg.style.display = 'none';
+      }
+    };
+  </script>
+</body>
+</html>
